@@ -135,6 +135,7 @@ public class Graph {
     public void printGraph()
     {
         System.out.println("Map Layout");
+        System.out.println("X = Enemy, ? = Mystery, T = Treasure, R = Rest, M = Merchant");
         for(int i = 0; i < map.length; i++)
         {
             for(int j = 0; j < map[i].length; j++)
