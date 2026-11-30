@@ -45,9 +45,35 @@ public class Graph {
 
         boolean distanceFlag = checkColDistance(srcCol,destCol);
         boolean rowFlag = checkRowDistance(srcRow,destRow);
-        boolean typeFlag =checkType(srcType,destType);
+        boolean typeFlag = checkType(srcType,destType);
+        boolean intersectionFlag = !(checkRowforIntersection(src,dest));
 
-        return distanceFlag && rowFlag && typeFlag;
+        return distanceFlag && rowFlag && typeFlag && intersectionFlag;
+    }
+
+    public boolean checkRowforIntersection(Node src, Node dest)
+    {
+        int srcRow = src.getRowPos();
+        boolean rowFlag = false;
+
+        for(int i = 0; i < map[srcRow].length; i++)
+        {
+            if (map[srcRow][i] != null)
+            {
+                ArrayList<Node> neighbors = map[srcRow][i].getNeighbors();
+                for(Node neighbor : neighbors)
+                {
+                    int colA1 = map[srcRow][i].getColPos();
+                    int colA2  = neighbor.getColPos();
+                    int colB1 = src.getColPos();
+                    int colB2  = dest.getColPos();
+
+                    rowFlag = checkIntersection(colA1,colA2,colB1,colB2);
+                    if(rowFlag) return rowFlag;
+                }
+            }
+        }
+        return rowFlag;
     }
 
     public boolean checkIntersection(int colA1, int colA2, int colB1, int colB2)
@@ -108,6 +134,7 @@ public class Graph {
 
     public void printGraph()
     {
+        System.out.println("Map Layout");
         for(int i = 0; i < map.length; i++)
         {
             for(int j = 0; j < map[i].length; j++)
@@ -119,6 +146,7 @@ public class Graph {
             }
             System.out.println();
         }
+        System.out.println();
     }
 
     public void generateMap()
@@ -129,7 +157,6 @@ public class Graph {
         ArrayList<Integer> prevColList = new ArrayList<>();
         ArrayList<Integer> posList = new ArrayList<>();
         Set<Integer> possiblePos = new HashSet<>();
-
 
         for(int i = 0; i < row; i++)
         {
@@ -199,6 +226,59 @@ public class Graph {
             possiblePos.clear();
             posList.clear();
         }
+    }
+
+    public void generateMapEdges()
+    {
+        int rowLength = map.length - 1;
+        int colLength = map[0].length;
+
+        //goes through each row
+        for(int i = 0; i < rowLength; i++)
+        {
+            //goes through each column in each row
+            for(int j = 0; j < colLength; j++)
+            {
+                //gets current node
+                Node src = map[i][j];
+                //checks if node is not null
+                if (src != null)
+                {
+                    //if node is not null loop through the next row layers column
+                    for(int k = 0; k < map[i+1].length; k++)
+                    {
+                        //gets columns on this row
+                        Node dest = map[i+1][k];
+                        //if column is not null check if it is a valid candidate
+                        //if valid add it as an edge
+                        if (dest != null)
+                            if(validEdge(src, dest))
+                                this.addEdge(src, dest);
+
+                    }
+
+                }
+
+            }
+        }
+    }
+
+    public void displayNodes()
+    {
+        int nodeCount = 1;
+        for(Node node : this.nodes)
+        {
+            System.out.print("Node " + nodeCount + ": (" + node.getRowPos() + "-" + node.getColPos() + ") ");
+            System.out.print("Node Neighbours: ");
+            ArrayList<Node> neighbors = node.getNeighbors();
+            for(Node neighbor : neighbors)
+            {
+                System.out.print("(" + neighbor.getRowPos() + "-" + neighbor.getColPos() + ") ");
+            }
+            System.out.println();
+            nodeCount++;
+        }
+        System.out.println();
     }
 
 }
