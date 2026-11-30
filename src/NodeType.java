@@ -37,5 +37,6 @@ public enum NodeType {
 
         return ENEMY;
     }
+
     public char getSymbol() {return symbol;}
 }
