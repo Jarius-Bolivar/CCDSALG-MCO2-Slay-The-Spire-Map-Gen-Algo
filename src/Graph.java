@@ -50,6 +50,19 @@ public class Graph {
         return distanceFlag && rowFlag && typeFlag;
     }
 
+    public boolean checkIntersection(int colA1, int colA2, int colB1, int colB2)
+    {
+        int col1Diff = colB1 - colA1;
+        int col2Diff = colB2 - colA2;
+
+        if(col1Diff < 0 && col2Diff > 0)
+            return true;
+        if(col1Diff > 0 && col2Diff < 0)
+            return true;
+
+        return false;
+    }
+
     public boolean checkColDistance(int srcCol, int destCol)
     {
         boolean result = false;
