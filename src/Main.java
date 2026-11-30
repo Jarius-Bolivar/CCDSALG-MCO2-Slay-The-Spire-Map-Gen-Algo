@@ -5,5 +5,8 @@ public class Main {
         Graph graph = new Graph(8,12);
         graph.generateMap();
         graph.printGraph();
+
+        Traversal traversal = new Traversal(graph);
+        traversal.runAll(200);
     }
 }
